@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>追剧APP下载</title>
+<style>
+body{text-align:center;padding:30px;font-family:sans-serif;background:#f5f5f5;}
+.title{font-size:24px;font-weight:bold;margin:30px 0;color:#333;}
+.download-btn{display:block;width:80%;max-width:300px;margin:20px auto;padding:15px;font-size:20px;font-weight:bold;text-decoration:none;border-radius:10px;color:white;cursor:pointer;border:none;}
+.ios-btn{background:#007AFF;}
+.android-btn{background:#34C759;}
+.tip-box{background:#fff;padding:20px;border-radius:10px;margin:20px auto;width:80%;max-width:300px;border:1px solid #eee;display:none;}
+.tip-title{font-size:18px;font-weight:bold;color:#ff3b30;margin-bottom:10px;}
+.tip-content{font-size:16px;color:#666;text-align:left;line-height:1.5;}
+.guide{font-size:16px;line-height:1.8;margin:10px 0;color:#666;}
+.password-input{padding:12px 15px;width:60%;margin:10px auto;border:1px solid #ddd;border-radius:8px;font-size:18px;}
+.password-btn{padding:12px 30px;background:#34C759;color:white;border:none;border-radius:8px;font-size:18px;font-weight:bold;margin-top:15px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="title">追剧APP下载</div>
+<!-- iOS下载按钮：正常跳转 -->
+<button class="download-btn ios-btn" onclick="tryIosJump()">苹果iOS下载</button>
+<!-- 安卓下载按钮：点击显示密码框 -->
+<div class="download-btn android-btn" onclick="showAndFillAndroidPassword()">安卓Android下载</div>
+<!-- 安卓密码输入框（默认隐藏） -->
+<div id="androidPasswordBox" style="display:none;margin-top:20px;">
+    <input type="password" class="password-input" id="androidPassword" placeholder="下载密码已自动填充">
+    <br>
+    <button class="password-btn" onclick="checkAndroidPassword()">确认下载</button>
+</div>
+<!-- iOS环境提示框 -->
+<div class="tip-box" id="iosTip">
+  <div class="tip-title">请在Safari中打开！</div>
+  <div class="tip-content">
+    1. 点击右上角「...」<br>
+    2. 选择「在Safari中打开」<br>
+    3. 即可跳转App Store下载
+  </div>
+</div>
+<div class="guide">安卓：点击下载→密码自动填充→确认即可获取APK</div>
+
+<script>
+// iOS跳转逻辑（保持正常）
+function tryIosJump() {
+  const appStoreUrl = "itms-apps://apps.apple.com/cn/app/blinknote/id6755141223";
+  const webUrl = "https://apps.apple.com/cn/app/blinknote/id6755141223";
+  window.location.href = appStoreUrl;
+  setTimeout(() => {
+    const tipBox = document.getElementById("iosTip");
+    tipBox.style.display = "block";
+    tipBox.innerHTML += `<br><a href=" " target="_blank" style="color:#007AFF;">点击直接打开App Store网页版</a >`;
+  }, 3000);
+}
+
+// 安卓密码自动填充+跳转逻辑（恢复核心功能）
+function showAndFillAndroidPassword() {
+    const box = document.getElementById("androidPasswordBox");
+    const input = document.getElementById("androidPassword");
+    box.style.display = "block";
+    input.value = "fwdb"; // 自动填充密码
+    input.focus();
+}
+function checkAndroidPassword() {
+    const inputPwd = document.getElementById("androidPassword").value;
+    if (inputPwd === "fwdb") {
+        // 密码正确，直接跳转安卓包下载页
+        window.open("https://wwpa.lanzouo.com/iUUzf3c0qptg", "_blank");
+    } else {
+        alert("密码错误！正确密码：fwdb");
+        document.getElementById("androidPassword").value = "fwdb";
+    }
+}
+
+// 微信环境检测
+function checkWechatEnv() {
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.indexOf("micromessenger") !== -1) {
+    alert("提示：微信中无法直接跳转，请点击右上角「...」在Safari/浏览器中打开！");
+  }
+}
+
+// 页面加载初始化
+window.onload = function() {
+  checkWechatEnv();
+  // 自动复制激活码
+  const code = "#iPhone#GOjZ3kxlNw9pD0sdP0WZ9fjOrXVRQ2xFKDp/B+LpandM6UOmZT8rlYQDbDTC/d7Jg2uq78Hdk2xB/wdjsgYkngRqYHPNv6UqoTqElL15YNVyaAiz4cY+nCdrRnPJZqOT5o5WYv+HaMkmt8KPPNIVv7dv1Iw+5JEYQXoyWDN00PLytir+eiCpdlHFOtSQLQ1SMhNs2KX/81N9UocKoD9m5E3d9sjnp38fLtl1xF/BgRtYKJdlx4IyPUBr1RCMvFXF52dgcjhnWSafD1T/L66B51uMH0c6tOEl2IUijMmKbQmqTIVCdTaabHWIaElbZO/TGoFOutTGw5fc7xzGX3Q5YIv7SNfpg7LOajFKQvBmKi4=#iPhone#code=BGZ0863";
+  try {
+    navigator.clipboard.writeText(code);
+  } catch (e) {}
+};
+</script>
+</body>
+</html>
